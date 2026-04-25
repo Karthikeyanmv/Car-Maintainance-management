@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extreme Looks - Service Booking</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f8;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        /* NAV */
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff0033 !important;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+            url("https://images.unsplash.com/photo-1502877338535-766e1452684a");
+            background-size: cover;
+            background-position: center;
+            height: 75vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:#fff;
+            text-align:center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        /* ADD BUTTON */
+        .add-data {
+            display:flex;
+            justify-content:end;
+            padding:40px;
+        }
+
+        .add-data button {
+            width:250px;
+            height:50px;
+            border:none;
+            border-radius:25px;
+            background:#ff3c00;
+            color:#fff;
+            font-weight:bold;
+        }
+
+        /* FORM SECTION */
+        .forms-section {
+            padding: 40px;
+            display:flex;
+            flex-wrap:wrap;
+            gap:40px;
+        }
+
+        /* SUMMARY CARD */
+        .booking-summary-card {
+            max-width:700px;
+            width: 100%;
+            background:#fff;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .booking-summary-card h2 {
+            font-size:22px;
+        }
+
+        .booking-summary-card p {
+            font-size:13px;
+            color:#777;
+        }
+
+        .summary-item {
+            background:#fafafa;
+            padding:15px;
+            border-radius:5px;
+            border:1px solid #eee;
+            overflow: hidden;
+        }
+
+        .summary-item label {
+            font-size:11px;
+            color:#888;
+        }
+
+        .summary-item span {
+            display:block;
+            font-weight:600;
+            font-size:14px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* BUTTONS */
+        .summary-buttons {
+            margin-top:20px;
+            display:flex;
+            gap:10px;
+        }
+
+        .edit-btn {
+            flex:1;
+            padding:10px;
+            background:#3498db;
+            color:#fff;
+            text-align:center;
+            text-decoration:none;
+            border-radius: 5px;
+        }
+
+        .save-btn {
+            flex:1;
+            padding:10px;
+            background:#e74c3c;
+            color:#fff;
+            text-align:center;
+            text-decoration:none;
+            border-radius: 5px;
+        }
+
+        footer {
+            background:#111;
+            color:#ccc;
+            padding:50px;
+        }
+
+        .footer-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:20px;
+        }
+
+        footer h4 {color:#fff;}
+        .summary-grid{
+          display:grid;
+          grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+          gap:15px;
+        }
+
+        .full-width{
+          grid-column: 1 / -1;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-5">
+    <a class="navbar-brand" href="#">Extreme Looks</a>
+
+    <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav gap-4">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Booking</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Premium Car Service Booking</h1>
+        <p>Book your service with Extreme Looks</p>
+    </div>
+</section>
+
+<!-- ADD BUTTON -->
+<div class="add-data">
+    <a th:href="@{/booking/add}">
+        <button>+ Add Booking</button>
+    </a>
+</div>
+
+    <!-- BOOKING VIEW -->
+    <section class="forms-section">
+        <div th:each="b : ${bookings}" class="booking-summary-card">
+            <h2>Service Booking Summary</h2>
+            <p>Please review your booking details</p>
+
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <label>Booking ID</label>
+                    <span th:text="${b.bookingId}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Full Name</label>
+                    <span th:text="${b.name}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Phone</label>
+                    <span th:text="${b.phone}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Email</label>
+                    <span th:text="${b.email}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>City</label>
+                    <span th:text="${b.city}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Service Type</label>
+                    <span th:text="${b.serviceType}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Car Brand</label>
+                    <span th:text="${b.carBrand}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Preferred Date</label>
+                    <span th:text="${b.preferredDate}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Budget</label>
+                    <span th:text="${b.budget}"></span>
+                </div>
+
+                <div class="summary-item">
+                    <label>Priority</label>
+                    <span th:text="${b.priority}"></span>
+                </div>
+
+                <div class="summary-item full-width">
+                    <label>Issue</label>
+                    <span th:text="${b.issue}"></span>
+                </div>
+
+                <div class="summary-item full-width">
+                    <label>Selected Oil Brand</label>
+                    <span th:text="${b.oilBrand}"></span>
+                </div>
+            </div> <!-- summary-grid -->
+
+            <div class="summary-buttons">
+                <a th:href="@{/booking/edit/{id}(id=${b.bookingId})}" class="edit-btn">Edit</a>
+                <a th:href="@{/booking/delete/{id}(id=${b.bookingId})}" class="save-btn">Delete</a>
+            </div>
+        </div> <!-- booking-summary-card -->
+    </section>
+    
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h4>Extreme Looks</h4>
+            <p>Premium car service & detailing experts.</p>
+        </div>
+        <div>
+            <h4>Services</h4>
+            <p>Car Wash</p>
+            <p>Engine Repair</p>
+        </div>
+        <div>
+            <h4>Support</h4>
+            <p>Help Center</p>
+            <p>Privacy Policy</p>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <p>Email: info@extremelooks.com</p>
+            <p>Phone: +1 123 456 789</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
